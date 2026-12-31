@@ -496,6 +496,7 @@ contains
         ! Set Inertia
         !! Iz of Ellipsoid, or sphere if equal
         self%inertia = 0.2e0_wp*self%primary%mass*(self%primary%semi_axis(1)**2 + self%primary%semi_axis(2)**2)
+        self%inertia = self%inertia + self%primary%mass*self%primary%dist_to_asteroid**2  ! Steiner primary
         do i = 1, self%Nboulders
             !! Inertia Sphere boulder
             aux_real = 0.4e0_wp*self%boulders(i)%mass*self%boulders(i)%radius**2
